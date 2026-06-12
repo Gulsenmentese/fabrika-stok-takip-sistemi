@@ -4,78 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fabrika Stok Takip Sistemi</title>
-
 <style>
-body{
-font-family:Arial,sans-serif;
-background:#f4f4f4;
-margin:0;
-padding:20px;
-}
-
-.container{
-max-width:900px;
-margin:auto;
-background:white;
-padding:20px;
-border-radius:10px;
-}
-
-h1{
-text-align:center;
-}
-
-.card{
-background:#eef5ff;
-padding:15px;
-margin:10px 0;
-border-radius:8px;
-}
-
-input,select{
-width:100%;
-padding:10px;
-margin-top:5px;
-margin-bottom:10px;
-}
-
-button{
-background:#0066cc;
-color:white;
-padding:10px;
-border:none;
-cursor:pointer;
-width:100%;
-}
-
-table{
-width:100%;
-margin-top:20px;
-border-collapse:collapse;
-}
-
-th,td{
-border:1px solid #ddd;
-padding:10px;
-text-align:center;
-}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;padding:20px;color:#222}
+.container{max-width:1100px;margin:auto;background:#fff;padding:25px;border-radius:12px}
+h1{text-align:center;color:#1f4e79}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:#eaf3ff;padding:18px;border-radius:10px;text-align:center}
+.card h2{margin:0;color:#0b5cad}
+.form{margin-top:25px;background:#f8f8f8;padding:20px;border-radius:10px}
+input,select,button{width:100%;padding:12px;margin-top:8px;margin-bottom:12px;font-size:16px}
+button{background:#0b5cad;color:white;border:none;border-radius:6px;cursor:pointer}
+button:hover{background:#08457f}
+table{width:100%;border-collapse:collapse;margin-top:25px}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#1f4e79;color:white}
+.low{color:#b00020;font-weight:bold}
+.footer{text-align:center;margin-top:25px;font-size:14px;color:#555}
 </style>
 </head>
-
 <body>
 
 <div class="container">
+<h1>Bulut Tabanlı ERP Stok ve Malzeme Transfer Sistemi</h1>
 
-<h1>Fabrika Stok ve Bölüm Takip Sistemi</h1>
+<div class="dashboard">
+<div class="card"><h2 id="toplam">0</h2><p>Toplam Transfer</p></div>
+<div class="card"><h2 id="uretim">0</h2><p>Üretime Giden</p></div>
+<div class="card"><h2 id="paketleme">0</h2><p>Paketlemeye Giden</p></div>
+<div class="card"><h2 id="kalite">0</h2><p>Kalite Kontrole Giden</p></div>
+</div>
 
-<div class="card">
-<h3>Ürün Transferi</h3>
+<div class="form">
+<h3>Yeni Stok Transferi</h3>
 
-<input type="text" id="urun" placeholder="Ürün Adı">
+<label>Ürün / Malzeme Adı</label>
+<input type="text" id="urun" placeholder="Örn: Vida, Somun, Motor Parçası">
 
-<input type="number" id="miktar" placeholder="Miktar">
+<label>Miktar</label>
+<input type="number" id="miktar" placeholder="Örn: 100">
 
-<select id="bolum">
+<label>Kaynak Bölüm</label>
+<select id="kaynak">
+<option>Depo</option>
+<option>Üretim</option>
+<option>Paketleme</option>
+<option>Kalite Kontrol</option>
+<option>Sevkiyat</option>
+</select>
+
+<label>Hedef Bölüm</label>
+<select id="hedef">
 <option>Üretim</option>
 <option>Paketleme</option>
 <option>Kalite Kontrol</option>
@@ -83,55 +61,72 @@ text-align:center;
 <option>Depo</option>
 </select>
 
-<button onclick="ekle()">Transfer Kaydet</button>
+<button onclick="transferEkle()">Transfer Kaydet</button>
 </div>
 
 <table>
 <thead>
 <tr>
+<th>Tarih</th>
 <th>Ürün</th>
 <th>Miktar</th>
-<th>Bölüm</th>
-<th>Tarih</th>
+<th>Kaynak</th>
+<th>Hedef</th>
+<th>Durum</th>
 </tr>
 </thead>
-
 <tbody id="liste"></tbody>
-
 </table>
 
+<div class="footer">
+<p>GitHub: https://github.com/Gulsenmentese/fabrika-stok-takip-sistemi</p>
+<p>Bu proje Mobil Programlama ve Bulut Bilişim dersi kapsamında hazırlanmıştır.</p>
+</div>
 </div>
 
 <script>
+let toplam=0, uretim=0, paketleme=0, kalite=0;
 
-function ekle(){
-
+function transferEkle(){
 let urun=document.getElementById("urun").value;
 let miktar=document.getElementById("miktar").value;
-let bolum=document.getElementById("bolum").value;
+let kaynak=document.getElementById("kaynak").value;
+let hedef=document.getElementById("hedef").value;
 
 if(urun=="" || miktar==""){
-alert("Tüm alanları doldurun");
+alert("Lütfen ürün adı ve miktar alanlarını doldurun.");
 return;
 }
 
-let tarih=new Date().toLocaleString();
+let tarih=new Date().toLocaleString("tr-TR");
+let durum="Başarılı";
 
 let satir=`
 <tr>
+<td>${tarih}</td>
 <td>${urun}</td>
 <td>${miktar}</td>
-<td>${bolum}</td>
-<td>${tarih}</td>
+<td>${kaynak}</td>
+<td>${hedef}</td>
+<td>${durum}</td>
 </tr>
 `;
 
 document.getElementById("liste").innerHTML += satir;
 
+toplam++;
+if(hedef=="Üretim") uretim++;
+if(hedef=="Paketleme") paketleme++;
+if(hedef=="Kalite Kontrol") kalite++;
+
+document.getElementById("toplam").innerText=toplam;
+document.getElementById("uretim").innerText=uretim;
+document.getElementById("paketleme").innerText=paketleme;
+document.getElementById("kalite").innerText=kalite;
+
 document.getElementById("urun").value="";
 document.getElementById("miktar").value="";
 }
-
 </script>
 
 </body>
