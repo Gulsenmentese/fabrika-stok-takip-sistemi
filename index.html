@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabrika Stok Takip Sistemi</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+h1{
+text-align:center;
+}
+
+.card{
+background:#eef5ff;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+}
+
+button{
+background:#0066cc;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+width:100%;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Fabrika Stok ve Bölüm Takip Sistemi</h1>
+
+<div class="card">
+<h3>Ürün Transferi</h3>
+
+<input type="text" id="urun" placeholder="Ürün Adı">
+
+<input type="number" id="miktar" placeholder="Miktar">
+
+<select id="bolum">
+<option>Üretim</option>
+<option>Paketleme</option>
+<option>Kalite Kontrol</option>
+<option>Sevkiyat</option>
+<option>Depo</option>
+</select>
+
+<button onclick="ekle()">Transfer Kaydet</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Ürün</th>
+<th>Miktar</th>
+<th>Bölüm</th>
+<th>Tarih</th>
+</tr>
+</thead>
+
+<tbody id="liste"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function ekle(){
+
+let urun=document.getElementById("urun").value;
+let miktar=document.getElementById("miktar").value;
+let bolum=document.getElementById("bolum").value;
+
+if(urun=="" || miktar==""){
+alert("Tüm alanları doldurun");
+return;
+}
+
+let tarih=new Date().toLocaleString();
+
+let satir=`
+<tr>
+<td>${urun}</td>
+<td>${miktar}</td>
+<td>${bolum}</td>
+<td>${tarih}</td>
+</tr>
+`;
+
+document.getElementById("liste").innerHTML += satir;
+
+document.getElementById("urun").value="";
+document.getElementById("miktar").value="";
+}
+
+</script>
+
+</body>
+</html>
